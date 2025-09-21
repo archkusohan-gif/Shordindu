@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shordindu Analytics | Premium Business Intelligence Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-container">
+            <div class="loading-logo">
+                <div class="logo-icon">💎</div>
+                <h1>Shordindu Analytics</h1>
+                <p>Premium Business Intelligence Platform</p>
+            </div>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loadingProgress"></div>
+            </div>
+            <div class="loading-status" id="loadingStatus">Initializing Dashboard...</div>
+        </div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- Main Application -->
+    <div class="app-container" id="appContainer">
+        <!-- Navigation Header -->
+        <nav class="nav-header">
+            <div class="nav-brand">
+                <div class="brand-icon">💎</div>
+                <div class="brand-text">
+                    <h1>Shordindu Analytics</h1>
+                    <span>Premium BI Platform</span>
+                </div>
+            </div>
+            <div class="nav-controls">
+                <button class="nav-btn" id="refreshBtn" title="Refresh Data">
+                    <span class="btn-icon">🔄</span>
+                    <span class="btn-text">Refresh</span>
+                </button>
+                <button class="nav-btn" id="exportBtn" title="Export Report">
+                    <span class="btn-icon">📊</span>
+                    <span class="btn-text">Export</span>
+                </button>
+                <button class="nav-btn nav-btn--primary" id="fullscreenBtn" title="Full Screen">
+                    <span class="btn-icon">⛶</span>
+                    <span class="btn-text">Present</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Executive KPI Dashboard -->
+        <section class="kpi-section">
+            <div class="container">
+                <h2 class="section-header">Executive Summary</h2>
+                <div class="kpi-grid">
+                    <div class="kpi-card kpi-card--revenue">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Total Revenue</span>
+                            <div class="kpi-trend kpi-trend--up">
+                                <span class="trend-icon">📈</span>
+                                <span class="trend-value">+23.5%</span>
+                            </div>
+                        </div>
+                        <div class="kpi-value" data-value="17300000">৳0</div>
+                        <div class="kpi-sparkline" id="revenueSparkline"></div>
+                        <div class="kpi-insight">YoY Growth: <strong>+23.5%</strong></div>
+                    </div>
+
+                    <div class="kpi-card kpi-card--customers">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Customer Acquisition</span>
+                            <div class="kpi-trend kpi-trend--up">
+                                <span class="trend-icon">👥</span>
+                                <span class="trend-value">+450</span>
+                            </div>
+                        </div>
+                        <div class="kpi-value" data-value="450">0</div>
+                        <div class="kpi-metric">Cost: ৳<span data-value="280">0</span></div>
+                        <div class="kpi-insight">Trending <strong>Up</strong></div>
+                    </div>
+
+                    <div class="kpi-card kpi-card--aov">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Avg. Order Value</span>
+                            <div class="kpi-trend kpi-trend--up">
+                                <span class="trend-icon">💰</span>
+                                <span class="trend-value">+12.3%</span>
+                            </div>
+                        </div>
+                        <div class="kpi-value">৳<span data-value="2850">0</span></div>
+                        <div class="kpi-insight">Monthly: <strong>+12.3%</strong></div>
+                    </div>
+
+                    <div class="kpi-card kpi-card--margin">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Profit Margin</span>
+                            <div class="kpi-trend kpi-trend--up">
+                                <span class="trend-icon">📊</span>
+                                <span class="trend-value">+5.8%</span>
+                            </div>
+                        </div>
+                        <div class="kpi-value"><span data-value="34.2">0</span>%</div>
+                        <div class="kpi-insight">YoY: <strong>+5.8%</strong></div>
+                    </div>
+
+                    <div class="kpi-card kpi-card--satisfaction">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Customer Satisfaction</span>
+                            <div class="kpi-trend kpi-trend--excellent">
+                                <span class="trend-icon">⭐</span>
+                                <span class="trend-value">Excellent</span>
+                            </div>
+                        </div>
+                        <div class="kpi-value"><span data-value="4.6">0</span>/5</div>
+                        <div class="kpi-insight">Sentiment: <strong>Excellent</strong></div>
+                    </div>
+
+                    <div class="kpi-card kpi-card--market">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Market Share</span>
+                            <div class="kpi-trend kpi-trend--stable">
+                                <span class="trend-icon">🎯</span>
+                                <span class="trend-value">3rd Place</span>
+                            </div>
+                        </div>
+                        <div class="kpi-value"><span data-value="18.5">0</span>%</div>
+                        <div class="kpi-insight">Position: <strong>3rd</strong></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Insights Alert Panel -->
+        <section class="ai-insights-section">
+            <div class="container">
+                <div class="ai-header">
+                    <span class="ai-icon">🤖</span>
+                    <h3>AI-Powered Business Insights</h3>
+                    <div class="ai-status">
+                        <div class="status-indicator status-indicator--active"></div>
+                        <span>Live Analysis</span>
+                    </div>
+                </div>
+                <div class="ai-insights-grid">
+                    <div class="ai-insight-card ai-insight--opportunity">
+                        <div class="insight-priority">HIGH PRIORITY</div>
+                        <h4>Expand Saree Premium Line</h4>
+                        <p>38% margin suggests 25% revenue increase potential</p>
+                        <div class="insight-metric">ROI Prediction: <strong>450%</strong></div>
+                    </div>
+                    <div class="ai-insight-card ai-insight--risk">
+                        <div class="insight-priority">MEDIUM RISK</div>
+                        <h4>Sylhet Outlet Performance</h4>
+                        <p>Declining sales require inventory optimization</p>
+                        <div class="insight-metric">Impact: <strong>-৳285k</strong></div>
+                    </div>
+                    <div class="ai-insight-card ai-insight--prediction">
+                        <div class="insight-priority">HIGH CONFIDENCE</div>
+                        <h4>Falgun Season Surge</h4>
+                        <p>Predicted 85% sales increase in February</p>
+                        <div class="insight-metric">Confidence: <strong>92%</strong></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Advanced Analytics Grid -->
+        <main class="analytics-grid">
+            <div class="container">
+                <!-- Product Performance with Advanced Analytics -->
+                <section class="chart-section chart-section--large">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <h3>Advanced Product Performance</h3>
+                                <p>Revenue, margins, and growth trends by category</p>
+                            </div>
+                            <div class="chart-controls">
+                                <select class="chart-select" id="productMetric">
+                                    <option value="revenue">Revenue</option>
+                                    <option value="units">Units Sold</option>
+                                    <option value="margin">Profit Margin</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="chart-container" style="position: relative; height: 400px;">
+                            <canvas id="productAdvancedChart"></canvas>
+                        </div>
+                        <div class="chart-insights">
+                            <div class="insight-item">
+                                <span class="insight-label">Top Performer:</span>
+                                <span class="insight-value">Saree (৳6.2M)</span>
+                                <span class="trend-indicator trend-up">↗ +38.5%</span>
+                            </div>
+                            <div class="insight-item">
+                                <span class="insight-label">Growth Leader:</span>
+                                <span class="insight-value">Dresses (+35.2%)</span>
+                                <span class="trend-indicator trend-up">↗</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Predictive Seasonal Analytics -->
+                <section class="chart-section chart-section--large">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <h3>Predictive Seasonal Analytics</h3>
+                                <p>Sales forecasting with cultural event markers</p>
+                            </div>
+                            <div class="chart-controls">
+                                <div class="time-selector">
+                                    <button class="time-btn time-btn--active" data-period="12m">12M</button>
+                                    <button class="time-btn" data-period="6m">6M</button>
+                                    <button class="time-btn" data-period="3m">3M</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-container" style="position: relative; height: 400px;">
+                            <canvas id="seasonalForecastChart"></canvas>
+                        </div>
+                        <div class="forecast-events">
+                            <div class="event-card event-card--upcoming">
+                                <div class="event-icon">💝</div>
+                                <div class="event-info">
+                                    <span class="event-name">Valentine's & Falgun</span>
+                                    <span class="event-impact">+85% Impact</span>
+                                </div>
+                                <div class="event-countdown">45 days</div>
+                            </div>
+                            <div class="event-card event-card--major">
+                                <div class="event-icon">🌙</div>
+                                <div class="event-info">
+                                    <span class="event-name">Eid-ul-Fitr</span>
+                                    <span class="event-impact">+120% Impact</span>
+                                </div>
+                                <div class="event-countdown">105 days</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Geographic Performance Map -->
+                <section class="chart-section chart-section--medium">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <h3>Geographic Performance</h3>
+                                <p>Outlet performance and market penetration</p>
+                            </div>
+                        </div>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="geoPerformanceChart"></canvas>
+                        </div>
+                        <div class="geo-insights">
+                            <div class="outlet-performance">
+                                <div class="outlet-item outlet-item--high">
+                                    <span class="outlet-name">Bashundhara City</span>
+                                    <span class="outlet-value">৳5.8M</span>
+                                    <span class="outlet-growth growth-positive">+12.5%</span>
+                                </div>
+                                <div class="outlet-item outlet-item--risk">
+                                    <span class="outlet-name">Sylhet</span>
+                                    <span class="outlet-value">৳2.9M</span>
+                                    <span class="outlet-growth growth-negative">-5.2%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Price Optimization Intelligence -->
+                <section class="chart-section chart-section--medium">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <h3>Price Optimization</h3>
+                                <p>Dynamic pricing recommendations and elasticity</p>
+                            </div>
+                        </div>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="priceOptimizationChart"></canvas>
+                        </div>
+                        <div class="price-recommendations">
+                            <div class="price-rec-item">
+                                <span class="price-range">Luxury (>৳3000)</span>
+                                <span class="price-action">↗ Increase</span>
+                                <span class="price-elasticity">-0.2</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Customer Analytics with Segmentation -->
+                <section class="chart-section chart-section--large">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <h3>Customer Analytics & Segmentation</h3>
+                                <p>Customer lifetime value and churn risk analysis</p>
+                            </div>
+                        </div>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="customerSegmentChart"></canvas>
+                        </div>
+                        <div class="customer-insights">
+                            <div class="segment-overview">
+                                <div class="segment-card segment-vip">
+                                    <span class="segment-label">VIP Customers</span>
+                                    <span class="segment-count">245</span>
+                                    <span class="segment-ltv">LTV: ৳25k</span>
+                                </div>
+                                <div class="segment-card segment-risk">
+                                    <span class="segment-label">At-Risk</span>
+                                    <span class="segment-count">185</span>
+                                    <span class="segment-churn">75% Risk</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Real-time Data Feed -->
+        <section class="realtime-feed">
+            <div class="container">
+                <div class="feed-header">
+                    <span class="feed-icon">📡</span>
+                    <h3>Real-Time Data Feed</h3>
+                    <div class="feed-status">
+                        <div class="status-dot status-dot--live"></div>
+                        <span>Live Updates</span>
+                    </div>
+                </div>
+                <div class="feed-content" id="dataFeed">
+                    <div class="feed-item">
+                        <span class="feed-time">12:34:56</span>
+                        <span class="feed-message">New VIP customer acquired - LTV: ৳18,500</span>
+                        <span class="feed-type feed-type--positive">+Revenue</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
